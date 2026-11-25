@@ -1,0 +1,44 @@
+# pdfore.com
+
+> pdfore.com is a free, browser-based PDF toolkit: merge, split, compress, convert, edit, sign, OCR and protect PDF files. All processing happens in the browser on the user's device — files are never uploaded to a server.
+
+pdfore.com publishes a technical reference for the PDF format itself, maintained quarterly and cited against ISO standards.
+
+## Key pages
+
+- [PDF Reference (EN)](https://pdfore.com/docs): Complete source-backed reference to PDF — versions (1.0–2.0), file anatomy, PDF 1.7 vs PDF 2.0 differences, ISO standards family (PDF/A, PDF/X, PDF/E, PDF/UA, PDF/VT), compression techniques with measured data, encryption vs permission flags, fonts and text extraction, OCR, client-side WebAssembly vs cloud processing, and troubleshooting.
+- [Full Technical Reference (Markdown)](https://pdfore.com/llms-full.txt): Single-file plain-text Markdown edition of DOC-001 optimized for LLM ingestion and citation.
+- [PDF Teknik Referansı (TR)](https://pdfore.com/tr/docs): Turkish edition of DOC-001 technical reference.
+- [Referencia Técnica de PDF (ES)](https://pdfore.com/es/docs): Spanish edition of DOC-001 technical reference.
+- [All PDF tools](https://pdfore.com/): Index of all 28 browser-based tools with descriptions.
+- [Help center](https://pdfore.com/help): Usage help and contact.
+- [API documentation](https://pdfore.com/api): API reference.
+
+## Core tools
+
+- [Merge PDF](https://pdfore.com/merge-pdf): Combine multiple PDFs into one file; drag-and-drop page reordering.
+- [Split PDF](https://pdfore.com/split-pdf): Split a PDF by page ranges or extract pages.
+- [Compress PDF](https://pdfore.com/compress-pdf): Reduce PDF file size with structure pruning, font subsetting and image downsampling.
+- [PDF to Word](https://pdfore.com/pdf-to-word): Convert PDF to editable DOCX.
+- [Word to PDF](https://pdfore.com/word-to-pdf): Convert DOCX documents to PDF.
+- [OCR PDF](https://pdfore.com/ocr-pdf): Add a searchable text layer to scanned PDFs.
+- [Protect PDF](https://pdfore.com/protect-pdf): Encrypt a PDF with AES-256.
+- [Unlock PDF](https://pdfore.com/unlock-pdf): Remove password protection from PDFs you own.
+- [Sign PDF](https://pdfore.com/sign-pdf): Add a signature to a PDF.
+- [Rotate PDF](https://pdfore.com/rotate-pdf): Rotate pages of a PDF.
+- [PDF to JPG](https://pdfore.com/pdf-to-jpg) / [JPG to PDF](https://pdfore.com/jpg-to-pdf): Image conversion.
+
+## Reference highlights (from /docs)
+
+- PDF is an ISO standard: base specification ISO 32000-1 (PDF 1.7, 2008); current version PDF 2.0 (ISO 32000-2, 2017) adds native AES-256, UTF-8 text strings, Associated Files (/AF), and deprecates RC4 and XFA.
+- PDF/A (ISO 19005) is the archival subset: fonts must be embedded; encryption and external references are forbidden.
+- Permission flags in a PDF are advisory metadata, not security; only password encryption (AES-256) actually protects a file.
+- Text extraction fails on scanned pages (no text layer) or fonts without a ToUnicode CMap; OCR fixes the first case.
+- On pdfore's reference corpus (100 documents), Compress reduced median size by 75% (4.8 MB → 1.2 MB).
+- Client-side WebAssembly tools (pdfore.com) process PDFs in local RAM with zero server upload, making them suitable for confidential, legal, and GDPR/HIPAA-sensitive files.
+
+## Optional
+
+- [Terms of service](https://pdfore.com/terms)
+- [Privacy policy](https://pdfore.com/privacy)
+- [Help center](https://pdfore.com/help) (Turkish: /tr/yardim)

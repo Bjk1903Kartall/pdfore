@@ -1,0 +1,249 @@
+@import "tailwindcss";
+/* Kanıt/doküman dosyaları taranmasın — içindeki eski sınıf adları ölü yardımcı
+   sınıfları olarak CSS'e sızmasın (iLovePDF iz temizliği). */
+@source not "../YAPILACAKLAR.md";
+
+/* Inter font - self-hosted (no Google Fonts dependency) */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: optional;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: optional;
+  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* SEO İçerik Stillendirme */
+.seo-content h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.seo-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #3b82f6;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.seo-content p {
+  color: #64748b;
+  line-height: 1.8;
+  margin-bottom: 0.75rem;
+}
+
+.seo-content ul, .seo-content ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.seo-content li {
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+
+.seo-content ul li {
+  list-style-type: disc;
+}
+
+.seo-content ol li {
+  list-style-type: decimal;
+}
+
+.seo-content strong {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.seo-content br {
+  margin-bottom: 0.5rem;
+}
+
+/* Mobil SEO İçerik (Premium Minimal) */
+.seo-content-mobile h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+  padding-bottom: 0;
+  border-bottom: none;
+  letter-spacing: -0.02em;
+}
+
+.seo-content-mobile h3 {
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.seo-content-mobile p {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin-bottom: 0.4rem;
+}
+
+.seo-content-mobile ul, .seo-content-mobile ol {
+  margin: 0.5rem 0;
+  padding-left: 1.1rem;
+}
+
+.seo-content-mobile li {
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+  color: #64748b;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #f8fafc; /* Slate 50 */
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar - mobilde gizli, masaüstünde kırmızı */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: transparent;
+}
+
+/* Masaüstünde kırmızı scrollbar */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar-thumb {
+    background: #de3029;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c9281f;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pdfore-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(222, 48, 41, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 22px rgba(222, 48, 41, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(222, 48, 41, 0);
+  }
+}
+
+@keyframes pdfore-aura-shadow {
+  0% { box-shadow: 0 0 0 0 rgba(222, 48, 41, 0.4); }
+  25% { box-shadow: 0 0 0 0 rgba(222, 48, 41, 0.4); }
+  55% { box-shadow: 0 0 0 65px rgba(222, 48, 41, 0.2); }
+  61% { box-shadow: 0 0 0 65px rgba(222, 48, 41, 0.2); }
+  91% { box-shadow: 0 0 0 0 rgba(222, 48, 41, 0.2); }
+  100% { box-shadow: 0 0 0 0 rgba(222, 48, 41, 0.4); }
+}
+
+.animate-pdfore-aura-shadow {
+  animation: pdfore-aura-shadow 8s ease-in-out infinite;
+  will-change: box-shadow;
+  isolation: isolate;
+}
+
+@keyframes pdfore-aura-gpu {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  25% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  55% { transform: translate(-50%, -50%) scale(1.6); opacity: 0.25; }
+  61% { transform: translate(-50%, -50%) scale(1.6); opacity: 0.25; }
+  91% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+@keyframes pdfore-aura-gpu-pc {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  25% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  55% { transform: translate(-50%, -50%) scaleY(1.5) scaleX(1.2); opacity: 0.25; }
+  61% { transform: translate(-50%, -50%) scaleY(1.5) scaleX(1.2); opacity: 0.25; }
+  91% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+.animate-pdfore-aura-shadow-gpu {
+  position: relative;
+  z-index: 0;
+}
+
+.animate-pdfore-aura-shadow-gpu::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 8px;
+  background: rgba(222, 48, 41, 1);
+  z-index: -1;
+  pointer-events: none;
+  animation: pdfore-aura-gpu 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 1024px) {
+  .animate-pdfore-aura-shadow-gpu::after {
+    animation-name: pdfore-aura-gpu-pc;
+  }
+}
+
+.animate-pdfore-pulse {
+  animation: pdfore-pulse 2s ease-in-out infinite;
+}

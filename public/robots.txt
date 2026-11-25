@@ -1,0 +1,56 @@
+User-agent: *
+Allow: /
+# ── Gizli sayfalar (panel + üye/oturum sayfaları) — tüm botlardan gizli ──
+Disallow: /panel
+Disallow: /stealth-panel
+Disallow: /seo-admin
+Disallow: /login
+Disallow: /signup
+Disallow: /dashboard
+Disallow: /tr/panel
+Disallow: /tr/stealth-panel
+Disallow: /tr/seo-admin
+Disallow: /tr/login
+Disallow: /tr/signup
+Disallow: /tr/dashboard
+Disallow: /es/panel
+Disallow: /es/stealth-panel
+Disallow: /es/seo-admin
+Disallow: /es/login
+Disallow: /es/signup
+Disallow: /es/dashboard
+
+# ── AI crawlers & answer engines (izinli — site tamamı açık, panel hariç) ──
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: CCBot
+User-agent: Amazonbot
+Allow: /
+Disallow: /panel
+Disallow: /stealth-panel
+Disallow: /seo-admin
+Disallow: /login
+Disallow: /signup
+Disallow: /dashboard
+Disallow: /tr/panel
+Disallow: /tr/stealth-panel
+Disallow: /tr/seo-admin
+Disallow: /tr/login
+Disallow: /tr/signup
+Disallow: /tr/dashboard
+Disallow: /es/panel
+Disallow: /es/stealth-panel
+Disallow: /es/seo-admin
+Disallow: /es/login
+Disallow: /es/signup
+Disallow: /es/dashboard
+
+Sitemap: https://pdfore.com/sitemap.xml

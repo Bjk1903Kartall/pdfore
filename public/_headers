@@ -1,0 +1,61 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/*.js
+  Cache-Control: public, max-age=2592000, immutable
+
+/*.css
+  Cache-Control: public, max-age=2592000, immutable
+
+/*.pdf
+  Cache-Control: public, max-age=2592000
+
+# ── Fontlar: her F5'te yeniden doğrulanmasın (font-display:optional yarışını
+#    hep Inter kazansın → menü yazıları hiç büyüyüp küçülmesin) ──
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+
+# ── Gizli sayfalar: indekslenmesin (panel + üye/oturum sayfaları) ──
+/panel
+  X-Robots-Tag: noindex, nofollow
+/tr/panel
+  X-Robots-Tag: noindex, nofollow
+/es/panel
+  X-Robots-Tag: noindex, nofollow
+/stealth-panel
+  X-Robots-Tag: noindex, nofollow
+/tr/stealth-panel
+  X-Robots-Tag: noindex, nofollow
+/es/stealth-panel
+  X-Robots-Tag: noindex, nofollow
+/seo-admin
+  X-Robots-Tag: noindex, nofollow
+/tr/seo-admin
+  X-Robots-Tag: noindex, nofollow
+/es/seo-admin
+  X-Robots-Tag: noindex, nofollow
+/login
+  X-Robots-Tag: noindex, nofollow
+/tr/login
+  X-Robots-Tag: noindex, nofollow
+/es/login
+  X-Robots-Tag: noindex, nofollow
+/signup
+  X-Robots-Tag: noindex, nofollow
+/tr/signup
+  X-Robots-Tag: noindex, nofollow
+/es/signup
+  X-Robots-Tag: noindex, nofollow
+/dashboard
+  X-Robots-Tag: noindex, nofollow
+/tr/dashboard
+  X-Robots-Tag: noindex, nofollow
+/es/dashboard
+  X-Robots-Tag: noindex, nofollow

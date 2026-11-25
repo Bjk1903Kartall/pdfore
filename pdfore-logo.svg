@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e5322d"/>
+      <stop offset="100%" style="stop-color:#c41e1a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b35"/>
+      <stop offset="100%" style="stop-color:#e5322d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)" rx="0"/>
+
+  <!-- Decorative shapes -->
+  <circle cx="1080" cy="90" r="68" fill="#e5322d" opacity="0.15"/>
+  <circle cx="1125" cy="525" r="105" fill="#e5322d" opacity="0.1"/>
+  <rect x="75" y="480" width="120" height="120" rx="24" fill="#e5322d" opacity="0.08" transform="rotate(15 135 540)"/>
+  <rect x="1020" y="300" width="75" height="75" rx="15" fill="#ff6b35" opacity="0.12" transform="rotate(-20 1057.5 337.5)"/>
+
+  <!-- Geometric accent lines -->
+  <line x1="90" y1="60" x2="240" y2="60" stroke="#e5322d" stroke-width="3" opacity="0.3"/>
+  <line x1="90" y1="570" x2="180" y2="570" stroke="#e5322d" stroke-width="3" opacity="0.3"/>
+
+  <!-- Main text: pdfore -->
+  <text x="600" y="300" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="108" font-weight="800" fill="white" text-anchor="middle" letter-spacing="-3">
+    pdf<tspan fill="url(#gold)">ore</tspan>
+  </text>
+
+  <!-- Tagline -->
+  <text x="600" y="375" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="27" fill="#94a3b8" text-anchor="middle" letter-spacing="4.5" font-weight="400">
+    EVERY TOOL YOU NEED FOR PDF
+  </text>
+
+  <!-- .com -->
+  <text x="600" y="442" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="24" fill="#64748b" text-anchor="middle" letter-spacing="1.5">
+    www.pdfore.com
+  </text>
+
+  <!-- Bottom accent -->
+  <rect x="510" y="472" width="180" height="4.5" rx="2.25" fill="url(#red)"/>
+</svg>

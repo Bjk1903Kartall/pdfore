@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+# Yedek/Orijinal kopyalar git'e girmez
+*.yedek-*
+*.ORJINAL-*
+# Yüklenen test dosyaları
+uploads/
+# Eski çıktı klasörleri ve yedek kaynak kopyası — Tailwind v4 taramasından da
+# çıkarılmazsa ölü yardımcı sınıfları (eski renk izleri) yeni CSS'e sızar.
+distaaaaa/
+distaason/
+distdd/
+dists/
+distsonsurum/
+CCC/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example

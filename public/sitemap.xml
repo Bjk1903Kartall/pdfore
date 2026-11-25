@@ -1,0 +1,1194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ⚠️ BU DOSYA OTOMATİK ÜRETİLİR — ELLE DÜŞENMEYİN (her build'de ezilir).
+  Üreten: generate-sitemap.cjs  |  Çağrı: pre-render.cjs (npm run build)
+  Elle yeniden üretmek için: node generate-sitemap.cjs
+
+  YENİ DİL  : src/locales/<kod>/translation.json klasörünü aç → dil bloğu,
+              hreflang ve x-default otomatik olarak doğru sıraya girer.
+  YENİ SAYFA: src/data/tools.ts'e satır ekle → ilgili kategori bloğunda
+              sırasıyla görünür (sona eklenmez).
+  SLUG'LAR  : src/locales/<dil>/translation.json → tools.<id>.slug
+  HREFLANG  : Her URL tüm dilleri + x-default'i (EN kökü) otomatik bildirir.
+
+  DÜZEN (blog blog): BLOK 1 EN → BLOK 2 TR → BLOK 3 ES, her bloğun
+  altında o dilin sayfaları bölüm bölüm:
+    x.1 Ana Sayfa & Workspace, x.2..x.6 kategoriler, x.7 Statik sayfalar
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- ================================================================ -->
+  <!-- 🇬🇧 BLOK 1/3: EN (KÜRESEL VARSAYILAN / X-DEFAULT) — 37 URL -->
+  <!-- ================================================================ -->
+
+  <!-- 1.1 HOME & WORKSPACE — 2 URL (EN) -->
+  <url>
+    <loc>https://pdfore.com/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/workspace</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/workspace" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/workspace" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/workspace" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/workspace" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 1.2 CREATE PDF — 1 URL (EN) -->
+  <url>
+    <loc>https://pdfore.com/create-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/create-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/create-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-olustur" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/crear-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- 1.3 ORGANIZE PDF — 6 URL (EN) -->
+  <url>
+    <loc>https://pdfore.com/merge-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-birlestir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/fusionar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/split-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-bol" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-dividir" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/remove-pages</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/remove-pages" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/remove-pages" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sayfa-sil" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/eliminar-paginas-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/organize-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-duzenle" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/editar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/rotate-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-dondur" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/girar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/add-margins</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/add-margins" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/add-margins" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-kenar-boslugu" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/anadir-margenes-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 1.4 EDIT PDF — 5 URL (EN) -->
+  <url>
+    <loc>https://pdfore.com/edit-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-duzenleyici" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/editor-de-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/page-numbers</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/page-numbers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/page-numbers" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sayfa-numarasi" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-numerar-paginas" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/add-watermark</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/add-watermark" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/add-watermark" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-filigran-ekle" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-anadir-marca-de-agua" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/repair-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-onar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-reparar" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/flatten-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/flatten-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/flatten-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-duzlestir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-aplanar" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 1.5 CONVERT TO PDF — 6 URL (EN) -->
+  <url>
+    <loc>https://pdfore.com/word-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/word-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/word-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/word-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-word-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/excel-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/excel-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/excel-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/excel-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-excel-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/ppt-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/ppt-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/ppt-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/ppt-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-ppt-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/jpg-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/jpg-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/jpg-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/jpg-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-jpg-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/html-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/html-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/html-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/html-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-html-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/scan-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/scan-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/scan-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/tarayici-pdf-yap" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/escanear-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 1.6 CONVERT FROM PDF — 6 URL (EN) -->
+  <url>
+    <loc>https://pdfore.com/pdf-to-word</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-word" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-word" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-word-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-word" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/pdf-to-excel</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-excel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-excel" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-excel-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-excel" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/pdf-to-ppt</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-ppt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-ppt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-ppt-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-ppt" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/pdf-to-jpg</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-jpg" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-jpg" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-jpg-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-jpg" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/ocr-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/ocr-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/extract-images</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/extract-images" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/extract-images" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-resim-cikar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/extraer-imagenes" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 1.7 OPTIMIZE & SECURITY — 6 URL (EN) -->
+  <url>
+    <loc>https://pdfore.com/compress-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-kucult" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/comprimir-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/protect-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sifrele" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/proteger-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/unlock-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sifre-kaldir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/desbloquear-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/sign-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-imzala" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/firmar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/compare-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-karsilastir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/comparar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/pdf-to-pdfa</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-pdfa" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-pdfa" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-den-pdf-aya" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-pdf-a" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 1.8 STATIC & CORPORATE PAGES — 5 URL (EN) -->
+  <url>
+    <loc>https://pdfore.com/help</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/help" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/help" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/yardim" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/help" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/docs</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/docs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/docs" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/docs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/docs" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/privacy" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/terms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/terms" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/terms" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/api</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/api" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/api" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/api" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/api" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ================================================================ -->
+  <!-- 🇹🇷 BLOK 2/3: TR — 37 URL -->
+  <!-- ================================================================ -->
+
+  <!-- 2.1 HOME & WORKSPACE — 2 URL (TR) -->
+  <url>
+    <loc>https://pdfore.com/tr</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/workspace</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/workspace" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/workspace" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/workspace" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/workspace" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 2.2 CREATE PDF — 1 URL (TR) -->
+  <url>
+    <loc>https://pdfore.com/tr/pdf-olustur</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/create-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/create-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-olustur" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/crear-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- 2.3 ORGANIZE PDF — 6 URL (TR) -->
+  <url>
+    <loc>https://pdfore.com/tr/pdf-birlestir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-birlestir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/fusionar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-bol</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-bol" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-dividir" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-sayfa-sil</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/remove-pages" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/remove-pages" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sayfa-sil" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/eliminar-paginas-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-duzenle</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-duzenle" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/editar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-dondur</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-dondur" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/girar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-kenar-boslugu</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/add-margins" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/add-margins" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-kenar-boslugu" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/anadir-margenes-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 2.4 EDIT PDF — 5 URL (TR) -->
+  <url>
+    <loc>https://pdfore.com/tr/pdf-duzenleyici</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-duzenleyici" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/editor-de-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-sayfa-numarasi</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/page-numbers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/page-numbers" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sayfa-numarasi" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-numerar-paginas" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-filigran-ekle</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/add-watermark" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/add-watermark" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-filigran-ekle" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-anadir-marca-de-agua" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-onar</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-onar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-reparar" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-duzlestir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/flatten-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/flatten-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-duzlestir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-aplanar" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 2.5 CONVERT TO PDF — 6 URL (TR) -->
+  <url>
+    <loc>https://pdfore.com/tr/word-pdf-cevir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/word-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/word-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/word-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-word-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/excel-pdf-cevir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/excel-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/excel-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/excel-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-excel-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/ppt-pdf-cevir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/ppt-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/ppt-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/ppt-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-ppt-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/jpg-pdf-cevir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/jpg-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/jpg-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/jpg-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-jpg-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/html-pdf-cevir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/html-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/html-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/html-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-html-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/tarayici-pdf-yap</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/scan-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/scan-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/tarayici-pdf-yap" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/escanear-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 2.6 CONVERT FROM PDF — 6 URL (TR) -->
+  <url>
+    <loc>https://pdfore.com/tr/pdf-word-cevir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-word" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-word" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-word-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-word" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-excel-cevir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-excel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-excel" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-excel-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-excel" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-ppt-cevir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-ppt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-ppt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-ppt-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-ppt" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-jpg-cevir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-jpg" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-jpg" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-jpg-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-jpg" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/ocr-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/ocr-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-resim-cikar</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/extract-images" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/extract-images" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-resim-cikar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/extraer-imagenes" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 2.7 OPTIMIZE & SECURITY — 6 URL (TR) -->
+  <url>
+    <loc>https://pdfore.com/tr/pdf-kucult</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-kucult" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/comprimir-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-sifrele</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sifrele" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/proteger-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-sifre-kaldir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sifre-kaldir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/desbloquear-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-imzala</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-imzala" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/firmar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-karsilastir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-karsilastir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/comparar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/pdf-den-pdf-aya</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-pdfa" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-pdfa" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-den-pdf-aya" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-pdf-a" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 2.8 STATIC & CORPORATE PAGES — 5 URL (TR) -->
+  <url>
+    <loc>https://pdfore.com/tr/yardim</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/help" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/help" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/yardim" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/help" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/docs</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/docs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/docs" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/docs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/docs" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/privacy" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/terms</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/terms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/terms" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/terms" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/tr/api</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/api" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/api" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/api" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/api" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ================================================================ -->
+  <!-- 🇪🇸 BLOK 3/3: ES — 37 URL -->
+  <!-- ================================================================ -->
+
+  <!-- 3.1 HOME & WORKSPACE — 2 URL (ES) -->
+  <url>
+    <loc>https://pdfore.com/es</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/workspace</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/workspace" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/workspace" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/workspace" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/workspace" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 3.2 CREATE PDF — 1 URL (ES) -->
+  <url>
+    <loc>https://pdfore.com/es/crear-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/create-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/create-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-olustur" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/crear-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- 3.3 ORGANIZE PDF — 6 URL (ES) -->
+  <url>
+    <loc>https://pdfore.com/es/fusionar-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-birlestir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/fusionar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/pdf-dividir</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-bol" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-dividir" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/eliminar-paginas-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/remove-pages" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/remove-pages" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sayfa-sil" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/eliminar-paginas-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/editar-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-duzenle" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/editar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/girar-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-dondur" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/girar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/anadir-margenes-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/add-margins" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/add-margins" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-kenar-boslugu" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/anadir-margenes-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 3.4 EDIT PDF — 5 URL (ES) -->
+  <url>
+    <loc>https://pdfore.com/es/editor-de-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-duzenleyici" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/editor-de-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/pdf-numerar-paginas</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/page-numbers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/page-numbers" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sayfa-numarasi" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-numerar-paginas" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/pdf-anadir-marca-de-agua</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/add-watermark" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/add-watermark" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-filigran-ekle" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-anadir-marca-de-agua" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/pdf-reparar</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-onar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-reparar" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/pdf-aplanar</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/flatten-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/flatten-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-duzlestir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-aplanar" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 3.5 CONVERT TO PDF — 6 URL (ES) -->
+  <url>
+    <loc>https://pdfore.com/es/convertir-word-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/word-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/word-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/word-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-word-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/convertir-excel-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/excel-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/excel-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/excel-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-excel-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/convertir-ppt-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/ppt-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/ppt-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/ppt-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-ppt-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/convertir-jpg-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/jpg-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/jpg-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/jpg-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-jpg-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/convertir-html-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/html-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/html-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/html-pdf-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/convertir-html-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/escanear-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/scan-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/scan-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/tarayici-pdf-yap" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/escanear-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 3.6 CONVERT FROM PDF — 6 URL (ES) -->
+  <url>
+    <loc>https://pdfore.com/es/pdf-a-word</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-word" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-word" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-word-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-word" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/pdf-a-excel</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-excel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-excel" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-excel-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-excel" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/pdf-a-ppt</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-ppt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-ppt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-ppt-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-ppt" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/pdf-a-jpg</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-jpg" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-jpg" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-jpg-cevir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-jpg" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/ocr-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/ocr-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/extraer-imagenes</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/extract-images" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/extract-images" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-resim-cikar" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/extraer-imagenes" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 3.7 OPTIMIZE & SECURITY — 6 URL (ES) -->
+  <url>
+    <loc>https://pdfore.com/es/comprimir-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-kucult" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/comprimir-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/proteger-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sifrele" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/proteger-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/desbloquear-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-sifre-kaldir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/desbloquear-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/firmar-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-imzala" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/firmar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/comparar-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-karsilastir" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/comparar-pdf" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/pdf-a-pdf-a</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/pdf-to-pdfa" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/pdf-to-pdfa" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/pdf-den-pdf-aya" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/pdf-a-pdf-a" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 3.8 STATIC & CORPORATE PAGES — 5 URL (ES) -->
+  <url>
+    <loc>https://pdfore.com/es/help</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/help" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/help" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/yardim" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/help" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/docs</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/docs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/docs" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/docs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/docs" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/privacy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/privacy" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/terms</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/terms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/terms" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/terms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/terms" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://pdfore.com/es/api</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfore.com/api" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfore.com/api" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pdfore.com/tr/api" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://pdfore.com/es/api" />
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+<!-- ================================================================ -->
+<!-- TOPLAM: 111 URL | 3 dil bloğu (EN, TR, ES) | her URL'de tam hreflang seti -->
+<!-- ================================================================ -->
+</urlset>

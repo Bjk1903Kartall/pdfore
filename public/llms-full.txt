@@ -1,0 +1,203 @@
+# pdfore.com — Full Reference (DOC-001)
+
+> A complete, source-backed technical reference to the PDF format, published and maintained quarterly by pdfore.com — a free, browser-based PDF toolkit. All processing happens on the user's device; files are never uploaded to a server.
+>
+> Last reviewed: 2026-11-08 · Review cycle: quarterly · Cite as: "pdfore.com, PDF Reference, accessed 2026"
+
+## PDF in one paragraph
+
+PDF (Portable Document Format) is an ISO-standardized file format for presenting documents identically regardless of application software, hardware or operating system. Adobe released version 1.0 in 1993 with Acrobat 1.0; the specification became an open international standard in 2008 as ISO 32000-1 (PDF 1.7). The current specification is ISO 32000-2 (PDF 2.0, published 2017), the first version authored by ISO rather than Adobe. Most files in circulation are still PDF 1.7 because it has the widest reader support. Two properties make PDF dominant for exchange: it is self-contained (fonts embedded, content packaged in one file) and deterministic (no reflow, no live layout engine).
+
+## PDF version timeline
+
+| Version | Year | Notable additions |
+|---|---|---|
+| 1.0 | 1993 | First release, shipped with Acrobat 1.0 |
+| 1.1–1.2 | 1994–1996 | Encryption handlers, file attachments, multimedia |
+| 1.3 | 2000 | Digital signatures, public-key security handlers |
+| 1.4 | 2001 | Transparency, soft masks, 16-bit images |
+| 1.5 | 2003 | Object streams (compressed xref), JPEG 2000 |
+| 1.6 | 2004 | AES-128 encryption |
+| 1.7 | 2008 | ISO 32000-1; AES-256 via Acrobat 9 extension |
+| 2.0 | 2017 | ISO 32000-2; stricter crypto, accessibility, legacy features removed |
+
+### Physical file anatomy (4-part layout)
+
+Every valid PDF file follows a four-part byte structure — Header, Body, Cross-Reference Table, and Trailer — allowing random-access rendering without reading the whole document linearly:
+
+1. **Header (`%PDF-1.x` / `%PDF-2.0`)**: Declares the PDF specification version on line one, followed by a 4-byte binary comment so file-transfer tools treat the file as binary.
+2. **Body (Indirect Objects)**: Contains numbered objects (pages, fonts, streams, dictionaries) compressed via FlateDecode or image codecs like DCTDecode (JPEG).
+3. **Cross-Reference (`xref` / Stream)**: Stores the exact byte offset of every indirect object so viewers jump straight to page 500 without parsing pages 1–499.
+4. **Trailer & `%%EOF`**: Points to the Root catalog object and the starting byte offset of the xref table; incremental saves append a new trailer at the end.
+
+### Key technical differences: PDF 1.7 vs. PDF 2.0
+
+| Capability | PDF 1.7 (ISO 32000-1:2008) | PDF 2.0 (ISO 32000-2:2017) |
+|---|---|---|
+| Cryptography | RC4-40/128, AES-128 (AES-256 via Adobe Ext. 3) | AES-256 standardized natively; RC4 deprecated |
+| Text & strings | PDFDocEncoding and UTF-16BE | Native UTF-8 text strings supported |
+| Embedded data | Basic file attachment annotations | Associated Files (`/AF`) for machine-readable XML/CSV (e.g. ZUGFeRD) |
+| Accessibility | Basic Tagged PDF structure types | Expanded structure namespaces & foundation for PDF/UA-2 |
+| Legacy features | XFA forms, ProcSets, unencrypted wrapper allowed | XFA deprecated, ProcSets obsolete, modernized signatures (PAdES) |
+
+## The ISO standard family
+
+Beyond the base format, ISO defines six purpose-specific PDF standards. Each is a conformance profile: a list of what is allowed and forbidden in an otherwise normal PDF.
+
+| Standard | ISO document | Purpose | Based on |
+|---|---|---|---|
+| PDF/A | ISO 19005 (Parts 1–4) | Long-term archiving | PDF 1.4 / 1.7 / 2.0 |
+| PDF/X | ISO 15930 | Graphic communication & print exchange | PDF 1.3 / 1.4 / 1.6 / 1.7 |
+| PDF/E | ISO 24517-1 | Engineering documentation (CAD, geospatial) | PDF 1.6 |
+| PDF/UA | ISO 14289 (Parts 1–2) | Universal accessibility (screen readers) | PDF 1.7 / 2.0 |
+| PDF/VT | ISO 16612 | Variable data & transactional printing | PDF 1.6 / 1.7 |
+| PDF 2.0 | ISO 32000-2 | Current base specification | PDF 2.0 |
+
+Conformance levels inside PDF/A: PDF/A-1 (ISO 19005-1, based on PDF 1.4) is the conservative baseline; PDF/A-2 and A-3 are based on PDF 1.7 and add JPEG 2000 and embedded files — A-3 explicitly allows attachments such as XML or CSV; PDF/A-4 (ISO 19005-4) is based on PDF 2.0. Migrating upward is allowed, downward is not.
+
+## Which standard do you need?
+
+- Long-term archive (invoices, records, court) → **PDF/A-2** (A-1 for legacy scans, A-3 when attachments are required)
+- Commercial print / press delivery → **PDF/X-4** (PDF/X-1a for legacy prepress)
+- Engineering, CAD, geospatial exchange → **PDF/E-1** (ISO 24517-1)
+- Accessibility (screen readers, EN 301 549, Section 508) → **PDF/UA-1** (ISO 14289-1)
+- Everyday sharing by email or web → **PDF 1.7** (widest compatibility)
+
+## How PDF compression works
+
+PDF compression is two separate mechanisms: lossless Flate (zlib) on text and structure, and optional lossy re-encoding on raster images. Content streams, cross-reference data and object tables are always compressed with FlateDecode losslessly; the only lossy step is what happens to embedded images (downsampling and JPEG re-encoding).
+
+| Operation | Typical size change | Applies to | Quality |
+|---|---|---|---|
+| Prune unused / duplicate objects | −3 … −10% | Any file | Lossless |
+| Object streams (PDF 1.5+) | −5 … −15% | Structure-heavy files | Lossless |
+| Font subsetting | −5 … −20% | Embedded fonts | Lossless |
+| JPEG re-encode at quality ≈ 80 | −40 … −75% | Photographic images | Lossy |
+| Downsample images to 150–200 DPI | −30 … −70% | Scans & screenshots | Lossy |
+| CCITT G4 (1-bit B&W scans) | −70 … −95% | Black & white scans | Lossless for 1-bit |
+| Linearization (fast web view) | −0 … +1% | Any file (streaming) | — |
+
+Measured data (pdfore.com reference corpus, 100 documents: 50 scanned at 300 DPI, 50 digitally generated; median original size 4.8 MB): the pdfore.com Compress pipeline produced a median reduction of 75% (4.8 MB → 1.2 MB). Scanned documents shrank by a median 79%; digitally generated documents by 41%. Re-measured quarterly; next run 2027-02.
+
+## Encryption vs permission flags
+
+Encryption protects a PDF with mathematics; permission flags merely ask politely — only AES-256 encryption actually prevents copying, printing or editing. The PDF security handler stores two passwords and a bit field: the user password gates opening the file, the owner password gates changing permissions. A common configuration is no user password (file opens freely) with permission bits set to "no copying" — because those bits are plain metadata, any tool can rewrite them.
+
+| Scheme | Key | Introduced | Status |
+|---|---|---|---|
+| RC4 40-bit | 40 | PDF 1.2 (Acrobat 3) | Broken — trivially recoverable |
+| RC4 128-bit | 128 | PDF 1.3 (Acrobat 5) | Deprecated; do not use |
+| AES-128 | 128 | PDF 1.6 (Acrobat 7) | Acceptable legacy default |
+| AES-256 | 256 | PDF 1.7 Ext. 3 / PDF 2.0 | Current standard — use this |
+
+Warning: never rely on permission flags for confidentiality. Encrypt with a user password (AES-256) and share the password out of band. Encryption and PDF/A are mutually exclusive — an encrypted file can never be PDF/A-conformant.
+
+## Fonts & text extraction
+
+Inside a PDF, text is glyph indices — numbers the font program uses to draw shapes. To turn those numbers back into characters, a reader needs a ToUnicode CMap mapping each code to a Unicode value. Fonts embedded from modern applications ship with this table; fonts from legacy or specialized software often do not, which is why copying from such files yields garbage. Without an embedded font the reader substitutes a local font and line breaks shift; PDF/A makes embedding mandatory. Font subsetting (storing only used glyphs) cuts font data by 70–95% with zero visual difference.
+
+Rule of thumb: if copy-paste fails, check whether the page is an image (zoom to 400% — if character edges blur, it is pixels → OCR). If text is real but garbled, the file is missing ToUnicode — re-export from the source application.
+
+## OCR and scanned documents
+
+A scanned PDF contains only pictures of text; OCR (optical Character Recognition) adds the invisible text layer that makes the document searchable, selectable and accessible. Recognition quality depends on resolution (300 DPI practical minimum), contrast/noise, and language model coverage. Clean printed pages at 300 DPI routinely reach 97–99% character accuracy. The output should be a searchable PDF: page image at the bottom, transparent text layer aligned on top, geometry preserved.
+
+## Why a PDF will not open
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Reader asks for a password | File is encrypted (user password) | Ask the sender; only the owner can recover it |
+| "File is damaged" / blank page | Corrupt xRef table or truncated download | Re-download; repair with a PDF repair tool or re-export the source |
+| Opens on phone, not on PC | Older reader without PDF 2.0 / XFA support | Update the reader, or convert the file |
+| Huge file, slow to open | Uncompressed 300 DPI scans or full fonts | Run Compress PDF (structure cleanup + image downsampling) |
+| Text is unreadable after copy | No ToUnicode CMap (custom font encoding) | Search instead of copy, or re-export with embedded fonts |
+| Prints blurry or wrong colors | Missing fonts or RGB-only artwork for print | Re-export with embedded fonts; request PDF/X-4 for print shops |
+
+## Glossary
+
+- **PDF** — Portable Document Format; the ISO 32000 file format for fixed-layout documents.
+- **PDF/A** — ISO 19005 archival subset: fonts embedded, no encryption, no external references.
+- **XRef table** — Cross-reference table or stream: a byte-offset index of every object; if corrupted, the reader cannot open the document.
+- **Object stream** — A PDF 1.5+ container packing several objects into one FlateDecode stream (−5…−15% structure overhead).
+- **ToUnicode CMap** — Maps font glyph codes to Unicode; without it copy-paste and search return garbage.
+- **Embedded font** — A font program stored inside the PDF; required by PDF/A.
+- **Font subsetting** — Storing only used glyphs; typically −70…−95% of font size.
+- **FlateDecode** — The lossless zlib-based compression used for content streams and most text data.
+- **Linearization** — Restructuring so page one streams first ("fast web view"); optimizes delivery, not size.
+- **Permission flags** — Advisory bits for print/copy/edit; metadata only, not encryption, rewriteable.
+- **OCR** — Optical Character Recognition; adds a text layer to image-only pages.
+- **Tagged PDF** — Logical structure tree letting assistive technology navigate the document.
+- **AES-256** — Current PDF encryption standard (Acrobat 9+, mandatory in PDF 2.0).
+
+## FAQ
+
+**What is a PDF?**
+A PDF is an ISO-standardized file format for presenting documents identically regardless of application software, hardware or operating system. First released by Adobe in 1993, it became an open international standard with ISO 32000-1 in 2008; the current specification is ISO 32000-2 (PDF 2.0, 2017).
+
+**What is the difference between a PDF and PDF/A?**
+PDF/A (ISO 19005) is the archival subset: fonts must be embedded, encryption/JavaScript/external references forbidden, color management constrained — so the file renders the same in 20 years. An ordinary PDF may use non-embedded fonts, encryption, multimedia and external links.
+
+**Why is my PDF file so large?**
+Usually embedded raster images. A 300 DPI color scan can exceed 1 MB per page; downsampling to 150–200 DPI and JPEG quality 70–80 typically removes 40–70%. If a mostly-text PDF is large, the causes are fully embedded fonts or duplicated objects.
+
+**Can someone remove the copy/print restrictions from my PDF?**
+Yes — permission flags are advisory metadata, not security. Any tool can rewrite them without a password. Real protection is AES-256 encryption. If a file opens without a password, its permissions are cosmetic.
+
+**Why can I not copy text from this PDF?**
+Three typical causes: the page is a scan with no text layer; the font lacks a ToUnicode CMap; or the document relies on permission flags. OCR fixes the first, re-encoding the second, the third is not protection.
+
+**Which PDF version should I use?**
+PDF 1.7 (ISO 32000-1) for maximum compatibility. PDF 2.0 (ISO 32000-2) improves encryption and accessibility but has partial support in older tools. For longevity choose a PDF/A conformance level instead of a version number.
+
+**Are PDF files safe to open?**
+Modern readers sandbox the format well, but PDF can contain JavaScript, attachments and external references — the classic attack vectors. Keep the reader updated, disable JavaScript if unneeded, treat unexpected attachments as untrusted. PDF/A forbids JavaScript by specification.
+
+**How do I make a PDF accessible?**
+Tag the logical structure, set document language and title, add alt text for images, verify against PDF/UA-1 (ISO 14289-1).
+
+**Does compressing a PDF lose quality?**
+Not necessarily. Text and vectors are compressed losslessly (FlateDecode) with zero change. Raster images re-encoded with JPEG are lossy, but artifacts only appear below quality ~60 or below ~100 DPI for print.
+
+**What is a linearized PDF?**
+Linearization restructures the file so page one renders before the download finishes. It optimizes streaming order, not size — usually the same size or slightly larger.
+
+## Client-side (WebAssembly) vs. cloud PDF processing
+
+Client-side browser PDF processing executes WebAssembly and JavaScript libraries entirely inside the user's device RAM, meaning zero document bytes are uploaded to a remote server.
+
+| Dimension | Browser-based (WebAssembly · pdfore.com) | Cloud / Server-side PDF tools |
+|---|---|---|
+| Data privacy & exposure | Files remain strictly in local device memory; zero server upload or retention | Files cross the network and are stored temporarily or logged on third-party servers |
+| Speed & bandwidth | Instant start with zero upload/download wait; bound only by local CPU/RAM | Depends on upload speed, server queue depth, and re-download latency |
+| Confidential & regulated docs | Suitable for contracts, IDs, tax forms, HIPAA/GDPR-sensitive files without a DPA | Requires vendor trust, data processing agreements, and deletion verification |
+| Offline & mobile resilience | Core operations work even on unstable or offline connections once cached | Fails immediately when connectivity drops mid-upload |
+| Heavy layout conversions | Excels at merge, split, compress, rotate, watermark, sign, protect, image/OCR tasks | Server suites (LibreOffice/Acrobat engines) still help for complex multi-column DOCX reflow |
+
+Architectural trade-off: Local WebAssembly processing is constrained by browser tab memory on very large unindexed scans, which is why pdfore.com uses bounded Web Workers and sequential page streaming. For privacy-critical edits, merging, splitting, compression, and AES-256 protection, keeping bytes off the wire is strictly safer than any cloud "auto-delete after 1 hour" promise.
+
+## Tools on pdfore.com
+
+All free, processed in the browser on the user's device (no upload to a server):
+
+- Merge PDF — combine PDFs with drag-and-drop page reordering
+- Split PDF — split by page ranges or extract pages
+- Compress PDF — structure pruning, font subsetting, image downsampling
+- PDF to Word / Word to PDF — DOCX conversion
+- OCR PDF — searchable text layer for scanned PDFs
+- Protect PDF / Unlock PDF — AES-256 encryption and removal (own files)
+- Sign PDF — add signatures
+- Rotate PDF, PDF to JPG / JPG to PDF, and 18 more tools
+
+## References
+
+1. ISO 32000-1:2008 — Document management — Electronic document file format — Part 1: PDF 1.7
+2. ISO 32000-2:2017 — Document management — Electronic document file format — Part 2: PDF 2.0
+3. ISO 19005 series — PDF/A, long-term preservation — https://www.pdfa.org/resource/iso-19005-pdfa/
+4. ISO 15930 — PDF/X, press communication
+5. ISO 14289 — PDF/UA, accessibility
+6. ISO 24517-1 — PDF/E, engineering — https://www.pdfa.org/resource/iso-24517-pdfe/
+7. ISO 16612 — PDF/VT, variable data
+8. PDF Association — PDF standards overview — https://www.pdfa.org/pdf-standards/
+9. veraPDF — open-source PDF/A validator — https://verapdf.org/
+
+Methodology: size and accuracy figures come from pdfore.com's own processing pipeline, measured on a fixed reference corpus and re-run quarterly. Full interactive editions: https://pdfore.com/docs (EN) · https://pdfore.com/tr/docs (TR) · https://pdfore.com/es/docs (ES)

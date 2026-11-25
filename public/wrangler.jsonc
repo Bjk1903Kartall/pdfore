@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hidden-morning-d749",
+  "compatibility_date": "2026-11-04",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page",
+    // SEO: kanonik form slash'SIZ (sitemap + canonical + hreflang hep slash'siz).
+    // auto-trailing-slash varsayilaninda /privacy -> 307 -> /privacy/ oluyordu;
+    // drop-trailing-slash ile /privacy artik DOGRUDAN 200, sadece /privacy/ -> /privacy yonlendirir.
+    "html_handling": "drop-trailing-slash"
+  }
+}

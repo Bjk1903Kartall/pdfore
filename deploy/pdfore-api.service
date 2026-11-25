@@ -1,0 +1,41 @@
+# pdfore API — systemd servisi (Ubuntu/Debian)
+# Kurulum: /etc/systemd/system/pdfore-api.service
+# Ardından: systemctl daemon-reload && systemctl enable --now pdfore-api
+
+[Unit]
+Description=pdfore.com API — SSE + R2 presigned (tek dosya server.ts)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pdfore
+Group=pdfore
+WorkingDirectory=/opt/pdfore
+
+# ── Ortam (.env) ──────────────────────────────────────────────
+EnvironmentFile=/opt/pdfore/.env
+Environment=NODE_ENV=production
+
+# ── Çalıştırma ────────────────────────────────────────────────
+# Derlenmiş paket (npm run build çıktısı) — tsx/bun bağımlılığı yok
+ExecStart=/usr/bin/node dist/server.cjs
+Restart=always
+RestartSec=3
+
+# ── 15-25k SSE bağlantısı için KRİTİK limitler ────────────────
+LimitNOFILE=65535
+LimitNPROC=65535
+
+# ── Güvenlik (hafif — dosya gerekmez, sadece süreç) ──────────
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+# ── Log ───────────────────────────────────────────────────────
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pdfore-api
+
+[Install]
+WantedBy=multi-user.target
