@@ -39,3 +39,11 @@ buton-onizleme.html
 PLAN-0DAN-PDF.md
 *.bak
 src/YAPILACAKLAR.md
+
+# Artik/tekrar dosyalari
+buton-onizleme.html
+_probe.cjs
+metadata.json
+metadata-1.json
+npm
+docker-compose - Kopya.yml
