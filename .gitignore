@@ -19,3 +19,21 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# --- Public repo temizligi (30.11.2026) ---
+# Calisma zamani veritabani
+ilovepdf.db
+ilovepdf.db-shm
+ilovepdf.db-wal
+# Test gorselleri / artik dosyalar
+pdforetest_*.png
+package-lock-1.json
+_probe_out.txt
+# Ic gelistirme belgeleri (public repoda olmaz)
+YAPILACAKLAR.md
+*PLANI.md
+*RAPOR.md
+PDFORE-STUDIO-TASARIM.md
+TASARIM-KOMPOZISYON.html
+buton-onizleme.html
+PLAN-0DAN-PDF.md
